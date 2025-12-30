@@ -29,9 +29,9 @@ export default async function OrderSidebar() {
   const categories = await getCategories(); 
 
   return (
-    <aside className="md:w-72 md:h-screen bg-white shadow-md">
+    <aside  className="md:w-72 md:h-screen bg-gradient-to-b from-teal-600 to-teal-700 shadow-2xl">
         <Logo/>
-        <nav className="mt-10">
+        <nav className="mt-8 px-4 space-y-2">
           {/* 🚀 Renderizado directo de los datos del servidor */}
           {categories.map(category => (
             <CategoryIcon //Mostramos el componente de Icon pasandole prop toda la categoria 

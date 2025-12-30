@@ -30,7 +30,7 @@ export default async function OrderPage({ params }: { params: { category: string
   return (
     <>
       <Heading>Elige y personaliza tu pedido</Heading>
-      <div className="grid grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3 gap-4 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3 gap-6 items-start">
         {/**La parte del cache ya biene por default en NextJs */}
         {products.map(product => (
           <ProductCard

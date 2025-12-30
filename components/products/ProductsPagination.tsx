@@ -1,29 +1,47 @@
-import Link from "next/link";
+import Link from "next/link"
 
+export default function ProductsPagination({ page, totalPages }: { page: number; totalPages: number }) {
+  const pages = Array.from({ length: totalPages }, (_, i) => i + 1)
 
-export default function ProductsPagination({ page, totalPages }: { page: number, totalPages: number }) {
+  return (
+    <nav className="flex justify-center items-center gap-2 py-10">
+      {page > 1 && (
+        <Link
+          href={`/admin/products?page=${page - 1}`}
+          className="bg-white hover:bg-teal-50 px-4 py-2 rounded-lg text-sm font-medium text-gray-700 hover:text-teal-600 border-2 border-gray-200 hover:border-teal-300 transition-all duration-200 shadow-sm hover:shadow-md"
+        >
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+          </svg>
+        </Link>
+      )}
 
-    const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
+      <div className="flex gap-1">
+        {pages.map((currentPage) => (
+          <Link
+            key={currentPage}
+            className={`${
+              page === currentPage
+                ? "bg-gradient-to-r from-teal-500 to-teal-600 text-white border-teal-600 shadow-md"
+                : "bg-white hover:bg-teal-50 text-gray-700 hover:text-teal-600 border-gray-200 hover:border-teal-300"
+            } px-4 py-2 rounded-lg text-sm font-medium border-2 transition-all duration-200 hover:shadow-md`}
+            href={`/admin/products?page=${currentPage}`}
+          >
+            {currentPage}
+          </Link>
+        ))}
+      </div>
 
-    return (
-        <nav className="flex justify-center py-10">
-            {page > 1 && (
-                <Link href={`/admin/products?page=${page - 1}`} className="bg-white px-4 py-2 text-sm text-gray-900 ring-1 ring-inset ring-gray-300 focus:z-20 focus:outline-offset-0">
-                    &laquo;
-                </Link>
-            )}
-            {pages.map(currentPage => (
-                <Link
-                key={currentPage}
-                className={`${page === currentPage && 'font-black'}bg-white px-4 py-2 text-sm text-gray-900 ring-1 ring-inset ring-gray-300 focus:z-20 focus:outline-offset-0`}
-                    href={`/admin/products?page=${currentPage}`}
-                >{currentPage}</Link>
-            ))}
-            {page < totalPages && (
-                <Link href={`/admin/products?page=${page + 1}`} className="bg-white px-4 py-2 text-sm text-gray-900 ring-1 ring-inset ring-gray-300 focus:z-20 focus:outline-offset-0">
-                    &raquo;
-                </Link>
-            )}
-        </nav>
-    )
+      {page < totalPages && (
+        <Link
+          href={`/admin/products?page=${page + 1}`}
+          className="bg-white hover:bg-teal-50 px-4 py-2 rounded-lg text-sm font-medium text-gray-700 hover:text-teal-600 border-2 border-gray-200 hover:border-teal-300 transition-all duration-200 shadow-sm hover:shadow-md"
+        >
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+          </svg>
+        </Link>
+      )}
+    </nav>
+  )
 }

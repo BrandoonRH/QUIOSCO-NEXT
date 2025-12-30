@@ -29,7 +29,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       {/* 🚀 Se aplica la fuente y clases de Tailwind al body */}
-      <body className={`${font.className} bg-gray-100 antialiased`}>
+       <body className={`font-sans antialiased bg-gradient-to-br from-slate-50 to-slate-100`}>
         {children} 
       </body>
     </html>
